@@ -11,11 +11,12 @@ Le PC et le téléphone doivent être sur le même Wi-Fi. Le serveur tourne sur 
 Copiez le bloc ci-dessous et donnez-le à votre agent (Cursor, ou un autre).
 
 ```text
-Installe DropPhone sur ce PC et lance-le. DropPhone partage des fichiers entre ce PC et un téléphone sur le même Wi-Fi. Tu fais seulement le PC. Le téléphone, l’utilisateur le fera lui-même.
+Installe l’application DropPhone déjà écrite sur https://github.com/amn0x1/dropphone et lance-la. Ne la réécris pas. Ne recrée pas le projet. Ne code pas une autre version. Tu fais seulement le PC. Le téléphone, l’utilisateur le fera lui-même.
 
 Dossier
-- Si un dossier est déjà ouvert et que son package.json contient "name": "dropphone", travaille dedans.
-- Sinon, clone https://github.com/amn0x1/dropphone. Ne télécharge le projet depuis aucun autre site.
+- Clone https://github.com/amn0x1/dropphone. C’est la seule source.
+- Si ce dépôt est déjà cloné sur le PC, utilise ce clone. Ne pars pas d’un autre dossier.
+- Ne télécharge le projet depuis aucun autre site.
 
 Node.js
 - Il faut Node.js 20 ou plus. Vérifie avec node -v.
@@ -37,6 +38,7 @@ Pare-feu
 - S’il faut une confirmation Windows, demande-la une seule fois.
 
 Interdit
+- Ne modifie pas le code. Ne réécris pas l’application. N’invente pas un autre DropPhone.
 - Ne copie pas certs/ca-key.pem, certs/server-key.pem, data/identity.json, data/vapid.json ni data/push.json hors de ce PC, et ne les colle pas dans le chat.
 - Ne régénère pas les certificats s’ils existent déjà.
 - Ne commit pas certs/, data/ ni shared/.
