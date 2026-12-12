@@ -1,0 +1,33 @@
+{
+  "name": "dropphone",
+  "version": "1.0.0",
+  "description": "Transfert local PC ↔ téléphone sur le même Wi-Fi",
+  "main": "server.js",
+  "bin": {
+    "dropphone": "server.js"
+  },
+  "files": [
+    "server.js",
+    "public",
+    "shared/.gitkeep",
+    "certs/.gitkeep",
+    "data/.gitkeep",
+    "README.md",
+    "LICENSE",
+    "SECURITY.md"
+  ],
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/*.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "multer": "^2.5.0",
+    "node-forge": "^1.4.4",
+    "web-push": "^3.6.7"
+  },
+  "license": "MIT"
+}

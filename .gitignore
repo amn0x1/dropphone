@@ -1,0 +1,9 @@
+node_modules/
+shared/*
+!shared/.gitkeep
+certs/*
+!certs/.gitkeep
+data/*
+!data/.gitkeep
+*.log
+.DS_Store

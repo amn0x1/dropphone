@@ -1,0 +1,56 @@
+{
+  "id": "/phone",
+  "name": "DropPhone",
+  "short_name": "DropPhone",
+  "description": "Partage local PC ↔ téléphone sur le même Wi-Fi",
+  "start_url": "/phone?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#141415",
+  "theme_color": "#141415",
+  "lang": "fr",
+  "dir": "ltr",
+  "share_target": {
+    "action": "/phone/share",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "url": "url",
+      "files": [
+        {
+          "name": "media",
+          "accept": ["image/*", ".png", ".jpg", ".jpeg", ".heic", ".gif", ".webp"]
+        }
+      ]
+    }
+  },
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

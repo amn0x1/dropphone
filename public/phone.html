@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#141415" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="DropPhone" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+    <title>DropPhone — Téléphone</title>
+    <link rel="manifest" href="/manifest-phone.webmanifest" />
+    <link rel="icon" href="/icons/icon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/icons/icon-192.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body class="phone">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="mark" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+          <rect x="1" y="3.25" width="10" height="7" rx="1.25" fill="none" stroke="currentColor" stroke-width="1.5" />
+          <path d="M3.5 13.25h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+          <rect x="12.25" y="5.5" width="4.5" height="8" rx="1" fill="none" stroke="currentColor" stroke-width="1.5" />
+        </svg>
+        <h1>DropPhone</h1>
+      </div>
+      <div class="header-actions">
+        <div id="sseStatus" class="link-status offline" title="Lien avec le PC">
+          <span class="sse-dot"></span>
+          <span id="sseLabel">Hors ligne</span>
+        </div>
+        <button type="button" class="quiet" id="btnInstall">Installer</button>
+      </div>
+    </header>
+
+    <div id="connectBanner" class="ask" hidden>
+      <div class="ask-card">
+        <h2 id="connectBannerText">Ce PC veut se connecter</h2>
+        <p class="hint">Accepter ouvre le partage. Refuser ne connecte pas.</p>
+        <div class="token-actions">
+          <button type="button" id="btnConnectYes">Accepter</button>
+          <button type="button" class="secondary" id="btnConnectNo">Refuser</button>
+        </div>
+      </div>
+    </div>
+
+    <section id="gate" class="gate">
+      <p id="gateMessage">Préparation…</p>
+      <form id="joinForm" class="join-form" hidden>
+        <label class="field-label" for="phoneName">Nom de ce téléphone</label>
+        <input id="phoneName" maxlength="40" autocomplete="off" />
+        <button type="submit" class="block">Se connecter</button>
+      </form>
+      <p id="gateProgress" class="hint" hidden></p>
+      <button type="button" id="btnRetryDiscover" hidden>Réessayer</button>
+    </section>
+
+    <main id="appMain" hidden>
+      <section class="send">
+        <h2>Envoyer au PC</h2>
+        <button type="button" class="block" id="btnChooseFiles">Envoyer un fichier</button>
+        <input type="file" id="fileInput" multiple hidden />
+        <div class="progress-list" id="progressList"></div>
+        <div class="composer">
+          <label class="field-label" for="textInput">Texte ou lien</label>
+          <textarea id="textInput" placeholder="Collez ici" rows="3"></textarea>
+          <div class="text-actions">
+            <button type="button" class="block secondary" id="btnSendText">Envoyer</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel shared">
+        <div class="list-header">
+          <h2>Reçus</h2>
+        </div>
+        <div id="itemsList" class="items"></div>
+        <div id="emptyState" class="empty" hidden>Rien pour l’instant</div>
+      </section>
+    </main>
+
+    <div class="toast-wrap" id="toasts"></div>
+
+    <div id="installGuide" class="guide" hidden>
+      <div id="guideArrow" class="guide-arrow down" hidden>
+        <span id="guideArrowLabel"></span>
+        <svg class="guide-chevron" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
+          <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
+      <div class="guide-card">
+        <p class="guide-kicker" id="guideKicker"></p>
+        <h2 id="guideTitle"></h2>
+        <p class="hint" id="guideText"></p>
+        <div id="guideVisual"></div>
+        <div class="guide-actions">
+          <button type="button" id="guideNativeInstall" hidden>Installer maintenant</button>
+          <button type="button" id="guideNext">Suivant</button>
+          <button type="button" class="ghost" id="guideSkip">Passer</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="/common.js"></script>
+    <script src="/phone.js"></script>
+  </body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#141415" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="DropPhone" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+    <title>DropPhone — PC</title>
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/icons/icon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/icons/icon-192.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <svg class="mark" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+          <rect x="1" y="3.25" width="10" height="7" rx="1.25" fill="none" stroke="currentColor" stroke-width="1.5" />
+          <path d="M3.5 13.25h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+          <rect x="12.25" y="5.5" width="4.5" height="8" rx="1" fill="none" stroke="currentColor" stroke-width="1.5" />
+        </svg>
+        <h1>DropPhone</h1>
+      </div>
+      <div class="header-actions">
+        <div id="sseStatus" class="link-status offline" title="Lien avec le téléphone">
+          <span class="sse-dot"></span>
+          <span id="sseLabel">Hors ligne</span>
+        </div>
+        <button type="button" class="quiet" id="btnInstall">Installer</button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <main>
+        <section class="send">
+          <h2>Envoyer</h2>
+          <div class="dropzone" id="dropzone" tabindex="0">
+            <strong>Déposez un fichier</strong>
+            <span>Plusieurs à la fois, 2 Go max</span>
+            <button type="button" id="btnChooseFiles">Choisir</button>
+            <input type="file" id="fileInput" multiple hidden />
+          </div>
+          <div class="progress-list" id="progressList"></div>
+
+          <div class="composer">
+            <label class="field-label" for="textInput">Texte ou lien</label>
+            <textarea id="textInput" placeholder="Collez ici" rows="3"></textarea>
+            <div class="text-actions">
+              <button type="button" id="btnSendText">Envoyer</button>
+              <button type="button" class="secondary" id="btnSendClipboard">Presse-papiers</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel shared">
+          <div class="list-header">
+            <h2>Partagés</h2>
+            <button type="button" class="danger" id="btnClearAll">Tout supprimer</button>
+          </div>
+          <div id="itemsList" class="items"></div>
+          <div id="emptyState" class="empty" hidden>Rien pour l’instant</div>
+        </section>
+      </main>
+
+      <aside class="rail">
+        <section class="panel" id="infoCard">
+          <h2>Téléphone</h2>
+          <p class="hint" id="phoneState">Aucun téléphone lié.</p>
+          <dl class="facts">
+            <div>
+              <dt>Ce PC</dt>
+              <dd id="deviceName">…</dd>
+            </div>
+            <div>
+              <dt>Adresse</dt>
+              <dd id="phoneUrl">…</dd>
+            </div>
+          </dl>
+          <p class="hint">Première fois : ouvrez cette adresse sur le téléphone, même Wi-Fi. Ensuite, chaque démarrage du PC demande la reconnexion.</p>
+          <div class="token-actions">
+            <button type="button" class="secondary" id="btnCopyUrl">Copier l’adresse</button>
+            <button type="button" class="ghost" id="btnForget" hidden>Oublier ce téléphone</button>
+          </div>
+          <details class="more">
+            <summary>Détails</summary>
+            <dl class="facts">
+              <div>
+                <dt>Empreinte</dt>
+                <dd id="fingerprintValue">…</dd>
+              </div>
+            </dl>
+            <div class="token-actions">
+              <button type="button" class="secondary" id="btnCopyFp">Copier l’empreinte</button>
+            </div>
+          </details>
+        </section>
+      </aside>
+    </div>
+
+    <div id="ask" class="ask" hidden>
+      <div class="ask-card">
+        <h2 id="askTitle">Reconnecter le téléphone ?</h2>
+        <p id="askText" class="hint"></p>
+        <div class="token-actions">
+          <button type="button" id="askYes">Oui</button>
+          <button type="button" class="secondary" id="askNo">Non</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast-wrap" id="toasts"></div>
+    <script src="/common.js"></script>
+    <script src="/app.js"></script>
+  </body>
+</html>
